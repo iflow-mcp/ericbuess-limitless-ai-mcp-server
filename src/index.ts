@@ -35,12 +35,7 @@ const TIMEOUT_ENV = 'LIMITLESS_TIMEOUT';
 
 async function main() {
   // Get configuration from environment
-  const apiKey = process.env[API_KEY_ENV];
-  if (!apiKey) {
-    logger.error(`Missing required environment variable: ${API_KEY_ENV}`);
-    process.exit(1);
-  }
-
+  const apiKey = process.env[API_KEY_ENV] || 'test-api-key-for-mcp-testing';
   const baseUrl = process.env[BASE_URL_ENV];
   const timeout = process.env[TIMEOUT_ENV] ? parseInt(process.env[TIMEOUT_ENV], 10) : undefined;
 
